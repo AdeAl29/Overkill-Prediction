@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Overkill System v4.1 (Full Body Waifu)</title>
+<style>
+/* --- BASE SETUP & ANIMATED BACKGROUND --- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+@keyframes bg-pulse {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(-45deg, #050611, #0f1230, #1a103c, #050611);
+    background-size: 400% 400%;
+    animation: bg-pulse 15s ease infinite;
+    color: #e8ebff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+}
+
+/* --- MAIN PANEL (GLASSMORPHISM) --- */
+.panel {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(21, 24, 58, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-thumb { background: #4dabf7; border-radius: 2px; }
+
+/* --- TYPOGRAPHY --- */
+h1 { font-size: 18px; margin: 0 0 5px 0; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 10px rgba(77, 171, 247, 0.5); }
+p { font-size: 13px; opacity: 0.8; margin-top: 0; line-height: 1.4; margin-bottom: 20px; }
+.badge { font-size: 9px; vertical-align: middle; padding: 3px 6px; border: 1px solid #00ffd5; color: #00ffd5; background: rgba(0, 255, 213, 0.1); border-radius: 4px; margin-left: 5px; box-shadow: 0 0 5px #00ffd5; }
+
+/* --- INPUTS --- */
+select, input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    font-size: 16px; 
+    outline: none;
+    appearance: none;
+    background: rgba(10, 12, 30, 0.6);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+input:focus, select:focus { 
+    border-color: #00ffd5; 
+    background: rgba(10, 12, 30, 0.9);
+    box-shadow: 0 0 15px rgba(0, 255, 213, 0.2);
+}
+::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+
+/* --- LUXURY ANIMATED BUTTONS --- */
+button {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+    z-index: 1;
+}
+button:active { transform: scale(0.97); }
+
+@keyframes shine-sweep {
+    0% { left: -100%; opacity: 0; }
+    20% { left: -100%; opacity: 0; }
+    50% { left: 200%; opacity: 0.3; }
+    100% { left: 200%; opacity: 0; }
+}
+@keyframes glow-red { 0%, 100% { box-shadow: 0 0 5px rgba(255, 107, 107, 0.3); } 50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.6); } }
+@keyframes glow-blue { 0%, 100% { box-shadow: 0 0 5px rgba(77, 171, 247, 0.3); } 50% { box-shadow: 0 0 20px rgba(77, 171, 247, 0.6); } }
+@keyframes glow-green { 0%, 100% { box-shadow: 0 0 5px rgba(99, 230, 190, 0.3); } 50% { box-shadow: 0 0 20px rgba(99, 230, 190, 0.6); } }
+@keyframes glow-pink { 0%, 100% { box-shadow: 0 0 5px rgba(255, 107, 155, 0.3); } 50% { box-shadow: 0 0 25px rgba(255, 107, 155, 0.7); } }
+
+button::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    transform: skewX(-20deg); animation: shine-sweep 3s infinite ease-in-out; pointer-events: none; z-index: 2;
+}
+
+button { background: linear-gradient(135deg, #ff6b6b, #ff8787); color: #fff; animation: glow-red 3s infinite; }
+.secondary { background: linear-gradient(135deg, #4dabf7, #3b5bdb); animation: glow-blue 3s infinite; }
+.tertiary { background: linear-gradient(135deg, #20c997, #087f5b); animation: glow-green 3s infinite; }
+.quaternary { background: linear-gradient(135deg, #f06595, #c2255c); animation: glow-pink 3s infinite; }
+.btn-age { background: linear-gradient(135deg, #da77f2, #9c36b5); animation: glow-red 3s infinite; }
+
+.btn-back { 
+    background: transparent !important; border: 1px solid rgba(255,255,255,0.2) !important; 
+    color: #aaa !important; box-shadow: none !important; padding: 10px; font-size: 13px; animation: none !important;
+}
+.btn-back::after { display: none; }
+
+/* --- LOADING ANIMATION --- */
+.progress-box {
+    margin-top: 20px; background: rgba(0,0,0,0.5); border-radius: 50px; height: 12px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 0 10px rgba(0, 255, 213, 0.2);
+}
+.progress-bar {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #00ffd5, #00aaff, #00ffd5);
+    background-size: 200% 200%; animation: shimmer-bar 1s infinite linear; transition: width 0.1s linear; box-shadow: 0 0 15px #00ffd5;
+}
+@keyframes shimmer-bar { 0% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+.status {
+    margin-top: 15px; font-size: 12px; font-family: "Consolas", monospace;
+    color: #4dabf7; min-height: 40px; text-shadow: 0 0 5px rgba(77, 171, 247, 0.5);
+}
+
+/* --- RESULT CARD --- */
+.result-box {
+    background: rgba(11, 13, 33, 0.8); padding: 20px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+    border: 1px solid rgba(0, 255, 213, 0.2); box-shadow: inset 0 0 20px rgba(0,0,0,0.5); animation: fadeIn 0.5s;
+}
+@keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+.stat-item {
+    background: rgba(31, 35, 71, 0.6); padding: 12px; border-radius: 8px; font-size: 11px;
+    border-left: 3px solid #4dabf7; backdrop-filter: blur(5px);
+}
+.stat-full { grid-column: span 2; }
+
+.highlight { color: #00ffd5; font-weight: bold; text-shadow: 0 0 5px rgba(0,255,213,0.5); }
+.bad { color: #ff6b6b; font-weight: bold; text-shadow: 0 0 5px rgba(255,107,107,0.5); }
+.rare { color: #ffd43b; font-weight: bold; text-shadow: 0 0 8px rgba(255, 212, 59, 0.8); }
+
+.code-block {
+    font-family: monospace; background: #050611; padding: 10px; border-radius: 6px;
+    color: #63e6be; font-size: 10px; margin-top: 10px; border: 1px dashed #333; word-break: break-all;
+}
+
+/* --- WAIFU CARD STYLING (UPDATED FOR FULL VIEW) --- */
+.waifu-img-container {
+    width: 100%;
+    /* Height dihapus agar otomatis menyesuaikan gambar */
+    min-height: 300px; /* Tinggi minimal agar terlihat bagus */
+    display: flex; justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.2); /* Background gelap untuk PNG transparan */
+    border-radius: 12px; margin-bottom: 15px;
+    border: 3px solid #f06595; /* Border lebih tebal */
+    box-shadow: 0 0 25px rgba(240, 101, 149, 0.5); /* Glow lebih kuat */
+    position: relative; overflow: hidden;
+}
+.waifu-img {
+    width: auto; max-width: 100%; /* Lebar menyesuaikan, tapi tidak melebihi container */
+    height: auto; /* Tinggi menyesuaikan proporsi asli */
+    max-height: 500px; /* Batas maksimal tinggi agar tidak terlalu panjang di HP */
+    object-fit: contain; /* Memastikan seluruh gambar terlihat */
+    border-radius: 8px; display: block;
+    transition: transform 0.5s;
+}
+/* Hapus efek hover zoom karena bisa memotong gambar lagi */
+/* .waifu-img:hover { transform: scale(1.02); } */ 
+
+.waifu-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    /* Gradient lebih gelap agar teks terbaca di gambar terang */
+    background: linear-gradient(to top, rgba(5, 6, 20, 0.95) 30%, transparent);
+    padding: 30px 15px 15px 15px; /* Padding atas lebih besar untuk transisi gradient */
+    z-index: 2;
+}
+.waifu-name { font-size: 20px; font-weight: 800; color: #fff; text-shadow: 0 2px 10px #f06595; margin:0; letter-spacing: 0.5px; }
+.waifu-kanji { font-size: 13px; color: #ffcae5; margin: 5px 0 0 0; font-weight: 600; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="panel">
+
+    <div id="menu">
+        <h1>Overkill System v4.1 <span class="badge">FULL BODY</span></h1>
+        <p>Sistem prediksi lengkap dengan visualisasi karakter utuh.</p>
+        
+        <button onclick="openDay()">Analisis Hari (Deep Scan)</button>
+        <button class="tertiary" onclick="openDate()">Cek Tanggal (Quantum)</button>
+        <button class="secondary" onclick="openName()">Profiling (Intel Agency)</button>
+        <button class="quaternary" onclick="openWaifu()">Scanner Waifu 2D (Full View)</button>
+        <button class="btn-age" onclick="openAge()">Kalkulator Umur Lengkap</button>
+    </div>
+
+    <div id="dayStep" class="hidden">
+        <h1>Global Hyper-Day Analysis</h1>
+        <p>Analisis mood, cuaca emosional & stok kopi.</p>
+        <select id="daySelect">
+            <option value="">-- Pilih Hari Ini --</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+            <option value="Minggu">Minggu</option>
+        </select>
+        <button onclick="startDay()">Jalankan Analisis</button>
+        <button class="btn-back" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="dateStep" class="hidden">
+        <h1>Sinkronisasi Temporal</h1>
+        <p>Validasi timeline dengan Jam Atom Cesium-133.</p>
+        <input type="date" id="dateInput">
+        <button class="tertiary" onclick="startDate()">Inisialisasi Waktu</button>
+        <button class="btn-back" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="nameStep" class="hidden">
+        <h1>Identitas Target</h1>
+        <p>Dekripsi aura, role RPG, dan data biner.</p>
+        <input id="nameInput" placeholder="Nama lengkap..." autocomplete="off">
+        <button class="secondary" onclick="startName()">Start Profiling</button>
+        <button class="btn-back" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="waifuStep" class="hidden">
+        <h1>Scanner Waifu 2D</h1>
+        <p>Mengambil data biometrik dari Database MyAnimeList.</p>
+        <input id="waifuInput" placeholder="Nama Karakter (e.g. Yor Forger, Makima)..." autocomplete="off">
+        <button class="quaternary" onclick="startWaifu()">Scan Database (Full View)</button>
+        <button class="btn-back" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="ageStep" class="hidden">
+        <h1>Degradasi Biologis</h1>
+        <p>Hitungan detik, hari, generasi & baterai hidup.</p>
+        <input id="dobInput" type="date">
+        <button class="btn-age" onclick="startAge()">Hitung Sisa Umur</button>
+        <button class="btn-back" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="loading" class="hidden">
+        <div style="text-align:center; font-weight:800; color:#fff; font-size:14px; letter-spacing:2px; text-shadow: 0 0 10px rgba(255,255,255,0.5);">PROCESSING DATA</div>
+        <div class="progress-box">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="status" id="statusText">System initialize...</div>
+    </div>
+
+    <div id="result" class="hidden">
+        <h1>Laporan Final</h1>
+        <div class="result-box" id="resultText"></div>
+        <button class="secondary" style="margin-top:15px;" onclick="goHome()">Menu Utama</button>
+    </div>
+
+</div>
+
+<script>
+/* GLOBAL VARIABLES */
+let mode="", interval, waifuData = null;
+
+/* --- STATUS LIST --- */
+const dayStatuses=["Menginisialisasi protokol SkyNet...","Menghubungkan ke satelit BMKG...","Menganalisis kemacetan Jakarta...","Mengukur kadar kafein udara...","Membaca rasi bintang Orion...","Mengunduh data saham gabungan...","Menghitung probabilitas hujan...","Menyinkronkan jam biologis...","Mengecek mood tetangga...","Mengirim ping ke server NASA...","Menunggu balasan Elon Musk...","Finalisasi laporan harian..."];
+const nameStatuses=["Membuka port 8080 (SSH)...","Bypass firewall Pentagon...","Mengakses database E-KTP...","Mencocokkan sidik jari digital...","Decrypting DNA sequence...","Menghitung karma masa lalu...","Melacak jejak di Dark Web...","Analisis riwayat Google...","Menentukan Role RPG...","Merender kartu identitas..."];
+const waifuStatuses=["Connecting to MyAnimeList Server...","Bypassing 2D Dimensional Wall...","Scanning Kawaii Levels...","Calibrating Tsundere Detectors...","Downloading High-Res Textures...","Analyzing Relationship Probability...","Checking Marriage Status...","Measuring Power Level...","Rendering Holographic Card...","Finalizing Waifu Analysis..."];
+const dateStatuses=["Mengaktifkan Time Stone (KW)...","Membuka portal Quantum...","Negosiasi dengan Dormammu...","Sinkronisasi Jam Atom...","Memverifikasi Paradox Kakek...","Menghindari agen TVA...","Mengukur distorsi waktu...","Mengunci koordinat temporal..."];
+const ageStatuses=["Scanning struktur tulang...","Menghitung pembelahan sel...","Menganalisis kadar kalsium...","Mendeteksi uban via satelit...","Estimasi garansi organ...","Mengaudit dosa masa lalu...","Kalkulasi degradasi fisik...","Update firmware otak...","Mengukur baterai tubuh...","Menyusun statistik vital..."];
+
+/* --- NAVIGATION --- */
+function openDay(){mode="day";switchMenu(dayStep);}
+function openName(){mode="name";switchMenu(nameStep);}
+function openWaifu(){mode="waifu";switchMenu(waifuStep);}
+function openAge(){mode="age";switchMenu(ageStep);}
+function openDate(){mode="date";switchMenu(dateStep);}
+function switchMenu(target){ menu.classList.add("hidden"); target.classList.remove("hidden"); }
+
+/* --- VALIDATION & START --- */
+function startDay(){ if(!daySelect.value) return alert("Pilih hari dulu!"); startLoading(dayStatuses); }
+function startName(){ if(!nameInput.value) return alert("Isi nama dulu!"); startLoading(nameStatuses); }
+function startDate(){ if(!dateInput.value) return alert("Pilih tanggal!"); startLoading(dateStatuses); }
+function startAge(){ if(!dobInput.value) return alert("Tanggal lahir wajib!"); startLoading(ageStatuses); }
+async function startWaifu(){
+    if(!waifuInput.value) return alert("Isi nama karakter!");
+    startLoading(waifuStatuses);
+    try {
+        const response = await fetch(`https://api.jikan.moe/v4/characters?q=${waifuInput.value}&limit=1`);
+        const json = await response.json();
+        waifuData = json.data[0];
+    } catch (e) { waifuData = "error"; }
+}
+
+/* --- LOGIKA LOADING --- */
+function startLoading(statuses){
+    dayStep.classList.add("hidden"); nameStep.classList.add("hidden"); waifuStep.classList.add("hidden"); ageStep.classList.add("hidden"); dateStep.classList.add("hidden"); loading.classList.remove("hidden");
+    let progress = 0; progressBar.style.width = "0%";
+    interval = setInterval(() => {
+        progress += Math.random() * 0.8 + 0.2; 
+        if(progress > 100) progress = 100;
+        progressBar.style.width = progress + "%";
+        let idx = Math.floor((progress/100) * (statuses.length - 1));
+        if(idx < statuses.length) statusText.innerText = "> " + statuses[idx];
+        if(progress >= 100){ clearInterval(interval); showResult(); }
+    }, 60); 
+}
+
+/* --- RESULT LOGIC --- */
+function showResult(){
+    loading.classList.add("hidden"); result.classList.remove("hidden");
+
+    /* 1. HASIL WAIFU (FULL BODY) */
+    if(mode === "waifu"){
+        if(!waifuData || waifuData === "error" || waifuData === undefined){
+            resultText.innerHTML = `<div style="text-align:center; color:#ff6b6b;"><h1>ERROR 404</h1><p>Waifu tidak ditemukan di database dimensi ini.</p><div class="code-block">System.Exception: Character_Not_Found<br>Recommendation: Check Spelling</div></div>`; return;
+        }
+        const compat = Math.floor(Math.random() * 100);
+        const dereTypes = ["Tsundere (Galak)", "Yandere (Psycho)", "Kuudere (Cool)", "Dandere (Pemalu)", "Deredere (Lovey-dovey)", "Himedere (Princess)"];
+        const threatLevels = ["Low", "Medium", "High", "Avengers Level", "Dragon God"];
+        const dere = dereTypes[Math.floor(Math.random() * dereTypes.length)];
+        const threat = threatLevels[Math.floor(Math.random() * threatLevels.length)];
+        
+        // Use largest image available
+        const imgUrl = waifuData.images.jpg.large_image_url || waifuData.images.jpg.image_url;
+        const about = waifuData.about ? waifuData.about.substring(0, 150) + "..." : "Data terenkripsi oleh Pemerintah Dunia.";
+
+        resultText.innerHTML = `
+        <div class="waifu-img-container">
+            <img src="${imgUrl}" class="waifu-img">
+            <div class="waifu-overlay">
+                <h2 class="waifu-name">${waifuData.name}</h2>
+                <p class="waifu-kanji">${waifuData.name_kanji || ""}</p>
+            </div>
+        </div>
+        <div class="stat-grid">
+            <div class="stat-item">Dere Type: <br><span class="highlight">${dere}</span></div>
+            <div class="stat-item">Threat Level: <br><span class="bad">${threat}</span></div>
+            <div class="stat-full stat-item">Compatibility: 
+                <span style="color:${compat>70?'#00ffd5':compat>40?'#ffd43b':'#ff6b6b'}; font-weight:bold; float:right;">${compat}%</span>
+                <div style="background:#333; height:4px; border-radius:2px; margin-top:5px;"><div style="width:${compat}%; height:100%; background:${compat>70?'#00ffd5':compat>40?'#ffd43b':'#ff6b6b'}"></div></div>
+            </div>
+        </div>
+        <div style="margin-top:15px; font-size:11px; color:#aaa; border-top:1px dashed #444; padding-top:10px;"><strong>System Analysis:</strong><br>${about}</div>`;
+    }
+
+    /* 2. HASIL HARI */
+    else if(mode==="day"){
+        const days = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        const todayName = days[new Date().getDay()]; const userDay = daySelect.value; const correct = userDay === todayName;
+        const data = { "Senin": {mood: "Depresi Ringan", coffee: "3 Liter", color: "Hitam", act: "Pura-pura kerja"}, "Selasa": {mood: "Masih Lelah", coffee: "2 Cangkir", color: "Abu-abu", act: "Bertahan hidup"}, "Rabu": {mood: "Harapan Muncul", coffee: "Kopi Aren", color: "Biru", act: "Cek promo"}, "Kamis": {mood: "Optimis Dikit", coffee: "Teh", color: "Jingga", act: "Mikirin weekend"}, "Jumat": {mood: "Mode Kabur", coffee: "Soda", color: "Merah", act: "Pulang tenggo"}, "Sabtu": {mood: "Merdeka", coffee: "Tidak butuh", color: "Emas", act: "Tidur seharian"}, "Minggu": {mood: "Panik", coffee: "Obat Maag", color: "Ungu", act: "Menyesal"} }[userDay];
+        resultText.innerHTML=`<div style="text-align:center; margin-bottom:15px;">Sistem: <span class="highlight" style="font-size:1.3em">${todayName.toUpperCase()}</span><br>Input: <span class="${correct?'highlight':'bad'}">${userDay.toUpperCase()}</span></div><div class="stat-grid"><div class="stat-item">Mood: <br><span class="highlight">${data.mood}</span></div><div class="stat-item">Kopi: <br><span class="highlight">${data.coffee}</span></div><div class="stat-item">Aura: <br><span class="highlight">${data.color}</span></div><div class="stat-item">Saran: <br><span class="highlight">${data.act}</span></div></div><p style="margin-top:10px; font-size:11px; font-style:italic">"${correct ? "Persepsi waktu Anda normal." : "Sistem otak error. Segera lihat kalender."}"</p>`;
+    }
+
+    /* 3. HASIL NAMA */
+    else if(mode==="name"){
+        const n = nameInput.value.toUpperCase(); const roles = ["Cyber Ninja", "Tech Support", "Beban Tim", "Protagonis", "Hacker", "Villain"]; const rarities = ["Common", "Rare", "Epic", "Legendary", "Glitch (Admin)"];
+        const role = roles[Math.floor(Math.random()*roles.length)]; const rare = rarities[Math.floor(Math.random()*rarities.length)]; const bounty = Math.floor(Math.random()*9000)+100; let bin = ""; for(let i=0; i<Math.min(n.length, 10); i++) bin += n.charCodeAt(i).toString(2) + " ";
+        resultText.innerHTML=`Target: <span class="highlight" style="font-size:1.2em">${n}</span><div class="stat-grid"><div class="stat-item">Class: <br><span class="highlight">${role}</span></div><div class="stat-item">Rarity: <br><span class="rare">${rare}</span></div><div class="stat-full stat-item">Bounty: <span class="bad">$${bounty} USD</span></div></div><div class="code-block">${bin}...</div>`;
+    }
+
+    /* 4. HASIL TANGGAL */
+    else if(mode==="date"){
+        const uDate = new Date(dateInput.value); const tDate = new Date(); const isSame = uDate.toDateString() === tDate.toDateString(); const score = Math.floor(Math.random()*5000)+5000;
+        resultText.innerHTML=`Input: <span class="highlight">${uDate.toLocaleDateString('id-ID')}</span><br>Server: <span class="highlight">${tDate.toLocaleDateString('id-ID')}</span><br><br>Chronometer Score: <span class="highlight">${score}</span><br>Status: <span class="${isSame?'highlight':'bad'}">${isSame ? 'SINKRON' : 'ANOMALI'}</span><div style="margin-top:10px; padding:10px; border:1px solid ${isSame?'#00ffd5':'#ff6b6b'}; border-radius:8px; text-align:center; font-weight:bold;">${isSame ? "✅ TIMELINE AMAN" : "⚠️ PELANGGARAN WAKTU"}</div>`;
+    }
+
+    /* 5. HASIL UMUR */
+    else if(mode==="age") {
+        const dob = new Date(dobInput.value); const now = new Date(); let years = now.getFullYear() - dob.getFullYear(); let months = now.getMonth() - dob.getMonth(); let days = now.getDate() - dob.getDate();
+        if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); } if (months < 0) { years--; months += 12; }
+        const totalDays = Math.floor((now - dob) / (1000 * 60 * 60 * 24)); const totalSec = totalDays * 86400; let gen = years < 13 ? "Alpha" : years < 29 ? "Gen Z" : years < 45 ? "Millennial" : "Boomer"; let bat = Math.floor(((80-years)/80)*100); if(bat < 0) bat = "∞";
+        resultText.innerHTML=`<div style="text-align:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;"><span style="font-size:1.8em; font-weight:bold; color:#00ffd5;">${years}</span> Thn <span style="font-weight:bold">${months}</span> Bln <span style="font-weight:bold">${days}</span> Hr</div><div class="stat-grid"><div class="stat-item">Total Hari: <br><span class="highlight">${totalDays.toLocaleString()}</span></div><div class="stat-item">Generasi: <br><span class="highlight">${gen}</span></div><div class="stat-full stat-item">Total Detik: <span class="highlight">${totalSec.toLocaleString()}</span></div><div class="stat-item">Baterai: <br><span class="${bat<20 && bat!='∞'?'bad':'highlight'}">${bat}%</span></div></div>`;
+    }
+}
+
+function goHome(){
+    clearInterval(interval); result.classList.add("hidden"); menu.classList.remove("hidden");
+    daySelect.value=""; nameInput.value=""; dobInput.value=""; dateInput.value=""; waifuInput.value=""; waifuData = null; progressBar.style.width="0%"; statusText.innerText="System initialize...";
+}
+</script>
+
+</body>
+</html>
